@@ -1,0 +1,13 @@
+{
+  "name": "hsrc",
+  "owner": {
+    "name": "Sadık"
+  },
+  "plugins": [
+    {
+      "name": "hsrc",
+      "source": "./plugin",
+      "description": "A human-readable source layer for Python codebases."
+    }
+  ]
+}
