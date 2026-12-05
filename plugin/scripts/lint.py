@@ -6,7 +6,7 @@ Usage: python3 lint.py [project_root]
 Prints one finding per line as `file:line:col CODE message` and exits with 1
 when there is at least one error.
 
-Status: only the HS1xx tree checks are implemented. The per-file checks
+Status: only the HS1xx tree checks (HS101–HS105) are implemented. The per-file checks
 (header levels, tables, keywords, writing rules, markers) are not written yet;
 `check_file` returns no findings until then. The rules are in ../syntax/.
 """
@@ -51,6 +51,22 @@ def source_of(root: Path, md_file: Path) -> Path:
     return (root / "src" / rel).with_suffix(".py")
 
 
+def lock_lines(md_file: Path) -> list[str]:
+    """Return the LOCK texts directly after the # header of an hsrc file."""
+    locks: list[str] = []
+    seen_h1 = False
+    for line in md_file.read_text(encoding="utf-8").splitlines():
+        if not seen_h1:
+            seen_h1 = line.startswith("# ")
+            continue
+        if not line.strip():
+            continue
+        if not line.startswith("- LOCK:"):
+            break
+        locks.append(line[len("- LOCK:"):].strip())
+    return locks
+
+
 def check_tree(root: Path) -> list[Finding]:
     """HS1xx: the hsrc tree mirrors the src tree."""
     src, hsrc = root / "src", root / "hsrc"
@@ -82,6 +98,12 @@ def check_tree(root: Path) -> list[Finding]:
     if not (hsrc / "KNOWN_ISSUES.md").exists():
         findings.append(Finding(hsrc / "KNOWN_ISSUES.md", 1, 1, "HS103",
                                 "hsrc/ root has no KNOWN_ISSUES.md"))
+
+    import keywords_table  # late import: keywords_table imports this module
+    if (hsrc / "KEYWORDS.md").exists() and not keywords_table.is_current(root):
+        findings.append(Finding(hsrc / "KEYWORDS.md", 1, 1, "HS105",
+                                "pseudo keyword tables are missing or out of date "
+                                "(run scripts/keywords_table.py)"))
     return findings
 
 

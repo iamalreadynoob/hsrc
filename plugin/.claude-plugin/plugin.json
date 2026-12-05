@@ -1,7 +1,7 @@
 {
   "name": "hsrc",
   "description": "A human-readable source layer for Python codebases: a controlled-language mirror of src/ in hsrc/, with skills to design, implement, sync, lint and verify it.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Sadık"
   },

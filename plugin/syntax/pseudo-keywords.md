@@ -9,6 +9,7 @@ This list is a draft. Review it, then remove, rename or add keywords. Keep the l
 - A keyword with "Run the nested steps." in its Instructions wraps nested steps. Write the nested steps below the keyword (see [instructions.md](instructions.md#nested-steps)).
 - A source keyword goes only in the `Value` column of an Arguments table (see [Source keywords](#source-keywords)).
 - This file uses the `##` and `###` levels of the `KEYWORDS.md` template. A parser can read it as a keywords file.
+- The root `hsrc/KEYWORDS.md` of each project shows these keywords in two tables at the top (see [keywords-file.md](keywords-file.md#root-keywordsmd)). The first sentence of each Description becomes the `Meaning` in that table, so make the first sentence complete.
 
 | Keyword | Group | Wraps | Covers |
 | --- | --- | --- | --- |

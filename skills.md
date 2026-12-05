@@ -36,6 +36,7 @@ Set up hsrc in a repository for the first time.
 
 - Make `hsrc/` as a mirror of `src/`: one `.md` file for each `.py` file, and one `SUMMARY.md` and one `KEYWORDS.md` in each folder.
 - Make an empty `hsrc/KNOWN_ISSUES.md`.
+- Write the pseudo keyword tables at the top of `hsrc/KEYWORDS.md`.
 - Fill the parts that come from the code: headers, names, types, scopes and default values.
 - Write the first drafts of the human parts: summaries, Description cells and Instructions.
 - Work on a new repository with no code, and on a repository with existing code.
@@ -48,6 +49,7 @@ Make the hsrc files match the code again after the code changes.
 - Update the parts that come from the code: add, remove and update rows and sections.
 - Rewrite the Instructions that do not match the code now.
 - Update the `SUMMARY.md` files from the lowest folder up.
+- Update the pseudo keyword tables in `hsrc/KEYWORDS.md` when the plugin version changes.
 - Report locked parts that are stale, and do not change them.
 - Report hsrc changes that have no code change yet. These changes wait for `implement`.
 - Remove the issues in `KNOWN_ISSUES.md` that the new hsrc text fixes.

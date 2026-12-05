@@ -35,7 +35,50 @@ One short sentence: what is the keyword for?
 6. The Instructions follow [instructions.md](instructions.md). They can use other keywords and nested steps.
 7. A keyword can wrap nested steps from the place where it is used. In its Instructions, the step "Run the nested steps." shows where the nested steps go.
 8. A keyword must not use itself, directly or through other keywords.
-9. A `KEYWORDS.md` with no keywords holds only the `# Keywords` header.
+9. A `KEYWORDS.md` with no keywords holds only the `# Keywords` header. The root `hsrc/KEYWORDS.md` also holds the pseudo keyword tables.
+
+## Root KEYWORDS.md
+
+The root `hsrc/KEYWORDS.md` starts with two tables: the pseudo keywords and the source keywords. Thus a developer sees all standard keywords and their meaning in the project, without the plugin files.
+
+```markdown
+# Keywords
+
+- LOCK: Free text. Tell which part must not change, and why.
+
+<!-- hsrc:pseudo-keywords start · plugin 0.2.0 -->
+
+**Pseudo keywords.** Every hsrc file can use these keywords. ...
+
+| Keyword | Wraps | Meaning |
+| --- | --- | --- |
+| @LOAD_FILE(path, format, encoding="utf-8") |  | Read a file and change its content into data. |
+| @RETRY(times=3, wait=1) | yes | Run steps again after a temporary failure. Overridden below. |
+| ... |  |  |
+
+**Source keywords.** Use these only in the `Value` column of an Arguments table.
+
+| Keyword | Meaning | Common Python forms |
+| --- | --- | --- |
+| @USER | The value comes from user input | `input()`, a form field |
+| ... |  |  |
+
+<!-- hsrc:pseudo-keywords end -->
+
+## RETRY(times=3, wait=1)
+
+### Description
+...
+```
+
+1. The tables go between the two marker comments, after the `#` header and the LOCK lines.
+2. A script writes the tables from [pseudo-keywords.md](pseudo-keywords.md): `scripts/keywords_table.py` in the plugin. Do not edit the tables by hand.
+3. `init` writes the tables. `sync` updates them when the plugin version changes, or when a keyword in the file overrides a pseudo keyword.
+4. The `Meaning` column is the first sentence of the Description of each keyword.
+5. To change a pseudo keyword for the project, define it again below the tables. Its row then ends with "Overridden below.".
+6. The tables are not keyword definitions. The parser reads definitions only from `##` headers.
+7. Only the root `KEYWORDS.md` has the tables.
+8. The linter shows `HS105` when the tables are missing or out of date.
 
 ## Parameters
 

@@ -39,29 +39,13 @@ def edited_path(data: dict, root: Path) -> Path | None:
         return None
 
 
-def lock_lines(md_file: Path) -> list[str]:
-    """Return the LOCK texts directly after the # header of an hsrc file."""
-    locks: list[str] = []
-    seen_h1 = False
-    for line in md_file.read_text(encoding="utf-8").splitlines():
-        if not seen_h1:
-            seen_h1 = line.startswith("# ")
-            continue
-        if not line.strip():
-            continue
-        if not line.startswith("- LOCK:"):
-            break
-        locks.append(line[len("- LOCK:"):].strip())
-    return locks
-
-
 def on_lock(root: Path, rel: Path | None) -> int:
     if rel is None or rel.parts[0] != "hsrc" or rel.suffix != ".md":
         return 0
     md_file = root / rel
     if not md_file.exists():
         return 0
-    locks = lock_lines(md_file)
+    locks = lint.lock_lines(md_file)
     if locks:
         listed = "\n".join(f"- {text}" for text in locks)
         emit("PreToolUse",

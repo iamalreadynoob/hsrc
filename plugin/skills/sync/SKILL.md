@@ -18,6 +18,7 @@ Make the hsrc files match the code again after the code changes. The code is cor
 - Update the parts that come from the code: add, remove and update rows and sections.
 - Rewrite the Instructions that do not match the code now.
 - Update the `SUMMARY.md` files from the lowest folder up.
+- Update the pseudo keyword tables in `hsrc/KEYWORDS.md`: run `python3 ../../scripts/keywords_table.py <project root>`. When the file has LOCK lines, the script stops. Then update the tables outside the locked parts.
 - Report locked parts that are stale, and do not change them.
 - Report hsrc changes that have no code change yet. These changes wait for `implement`.
 - Remove the issues in `hsrc/KNOWN_ISSUES.md` that the new hsrc text fixes.

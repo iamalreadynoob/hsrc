@@ -16,6 +16,7 @@ Set up hsrc in a repository for the first time.
 
 - Make `hsrc/` as a mirror of `src/`: one `.md` file for each `.py` file, and one `SUMMARY.md` and one `KEYWORDS.md` in each folder.
 - Make an empty `hsrc/KNOWN_ISSUES.md`.
+- Write the pseudo keyword tables at the top of `hsrc/KEYWORDS.md`: run `python3 ../../scripts/keywords_table.py <project root>`.
 - Fill the parts that come from the code: headers, names, types, scopes and default values.
 - Write the first drafts of the human parts: summaries, Description cells and Instructions.
 - Work on a new repository with no code, and on a repository with existing code.

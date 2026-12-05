@@ -7,9 +7,11 @@ Claude Code plugin for hsrc, a human-readable source layer for Python codebases.
 ```
 plugin/
 ├── .claude-plugin/plugin.json   # plugin manifest
+├── CHANGELOG.md                 # version history
 ├── hooks/hooks.json             # hook configuration
 ├── scripts/
 │   ├── hook.py                  # hook entry point (lock, edited, commit)
+│   ├── keywords_table.py        # writes the pseudo keyword tables in hsrc/KEYWORDS.md
 │   └── lint.py                  # linter, also usable from the command line
 ├── skills/                      # one folder per skill: /hsrc:<name>
 │   ├── init/  sync/  design/  implement/  implement_chain/
@@ -54,5 +56,6 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 | Part | Status |
 | --- | --- |
 | Skills | Purpose only. The Steps sections are not written. All skills are user-invoked only (`disable-model-invocation: true`). |
-| Linter | Tree checks only (HS101–HS104). The per-file checks are not written. |
+| Linter | Tree checks only (HS101–HS105). The per-file checks are not written. |
+| Keyword tables | Working. `keywords_table.py` writes and checks the pseudo keyword tables. |
 | Hooks | Working. The after-edit lint hook gives findings only when the per-file checks exist. |
