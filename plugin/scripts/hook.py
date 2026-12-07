@@ -3,9 +3,10 @@
 
 Usage: hook.py <lock|edited|commit>   (hook input JSON on stdin)
 
-  lock    PreToolUse on Edit/Write: show the LOCK lines of the hsrc file.
+  lock    PreToolUse on Edit/Write: show the LOCK lines of the hsrc or docs
+          file, and warn before a hand edit of the script-owned API pages.
   edited  PostToolUse on Edit/Write: lint an edited hsrc file, or flag the
-          mirror of an edited src file as stale.
+          mirror and the docs of an edited src file as stale.
   commit  PreToolUse on `git commit`: run the linter on the full tree and
           block the commit when there is an error.
 
@@ -40,12 +41,19 @@ def edited_path(data: dict, root: Path) -> Path | None:
 
 
 def on_lock(root: Path, rel: Path | None) -> int:
-    if rel is None or rel.parts[0] != "hsrc" or rel.suffix != ".md":
+    if rel is None or rel.suffix != ".md" or rel.parts[0] not in ("hsrc", "docs"):
+        return 0
+    if rel.parts[:3] == ("docs", "reference", "api"):
+        emit("PreToolUse",
+             f"{rel} is in the API reference tree. A script writes these pages "
+             "from src/: do not edit them by hand. Change the docstrings in "
+             "src/, then run scripts/docs_scaffold.py.")
         return 0
     md_file = root / rel
-    if not md_file.exists():
+    if not md_file.exists() or rel.parts[:2] == ("docs", "_build"):
         return 0
-    locks = lint.lock_lines(md_file)
+    prefix = lint.HSRC_LOCK if rel.parts[0] == "hsrc" else lint.DOCS_LOCK
+    locks = lint.lock_lines(md_file, prefix)
     if locks:
         listed = "\n".join(f"- {text}" for text in locks)
         emit("PreToolUse",
@@ -69,8 +77,8 @@ def on_edited(root: Path, rel: Path | None) -> int:
         mirror_rel = mirror.relative_to(root)
         if mirror.exists():
             emit("PostToolUse",
-                 f"{mirror_rel} can be stale now. Run /hsrc:sync when the "
-                 "code changes are complete.")
+                 f"{mirror_rel} and the docs/ pages about {rel.name} can be "
+                 "stale now. Run /hsrc:sync when the code changes are complete.")
         else:
             emit("PostToolUse",
                  f"{rel} has no mirror file ({mirror_rel}). Run /hsrc:sync "

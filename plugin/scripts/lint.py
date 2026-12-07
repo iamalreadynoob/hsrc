@@ -6,7 +6,7 @@ Usage: python3 lint.py [project_root]
 Prints one finding per line as `file:line:col CODE message` and exits with 1
 when there is at least one error.
 
-Status: only the HS1xx tree checks (HS101–HS105) are implemented. The per-file checks
+Status: only the HS1xx tree checks (HS101–HS107) are implemented. The per-file checks
 (header levels, tables, keywords, writing rules, markers) are not written yet;
 `check_file` returns no findings until then. The rules are in ../syntax/.
 """
@@ -51,8 +51,13 @@ def source_of(root: Path, md_file: Path) -> Path:
     return (root / "src" / rel).with_suffix(".py")
 
 
-def lock_lines(md_file: Path) -> list[str]:
-    """Return the LOCK texts directly after the # header of an hsrc file."""
+HSRC_LOCK = "- LOCK:"
+# In docs/ pages a LOCK line is a MyST comment, so the built pages do not show it.
+DOCS_LOCK = "% LOCK:"
+
+
+def lock_lines(md_file: Path, prefix: str = HSRC_LOCK) -> list[str]:
+    """Return the LOCK texts directly after the # header of an hsrc or docs file."""
     locks: list[str] = []
     seen_h1 = False
     for line in md_file.read_text(encoding="utf-8").splitlines():
@@ -61,9 +66,9 @@ def lock_lines(md_file: Path) -> list[str]:
             continue
         if not line.strip():
             continue
-        if not line.startswith("- LOCK:"):
+        if not line.startswith(prefix):
             break
-        locks.append(line[len("- LOCK:"):].strip())
+        locks.append(line[len(prefix):].strip())
     return locks
 
 
@@ -104,6 +109,24 @@ def check_tree(root: Path) -> list[Finding]:
         findings.append(Finding(hsrc / "KEYWORDS.md", 1, 1, "HS105",
                                 "pseudo keyword tables are missing or out of date "
                                 "(run scripts/keywords_table.py)"))
+
+    findings.extend(check_docs(root))
+    return findings
+
+
+def check_docs(root: Path) -> list[Finding]:
+    """HS106–HS107: docs/ has its required files and an up-to-date API tree."""
+    import docs_scaffold  # late import, as keywords_table
+    findings: list[Finding] = []
+    for rel, made_by_script in docs_scaffold.missing_required(root):
+        fix = ("run scripts/docs_scaffold.py" if made_by_script
+               else "write it from the hsrc SUMMARY.md files, /hsrc:sync")
+        findings.append(Finding(root / rel, 1, 1, "HS106",
+                                f"docs/ has no {rel.removeprefix('docs/')} ({fix})"))
+    if not docs_scaffold.api_is_current(root):
+        findings.append(Finding(root / "docs" / "reference" / "api" / "index.md", 1, 1,
+                                "HS107", "API reference pages are missing or out of "
+                                "date (run scripts/docs_scaffold.py)"))
     return findings
 
 

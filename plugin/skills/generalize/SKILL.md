@@ -18,6 +18,7 @@ Find patterns that repeat in hsrc, and replace them with keywords.
 - Find steps that an existing keyword covers already.
 - Propose a keyword for each new pattern, in the `KEYWORDS.md` of the lowest folder that holds all uses of the pattern.
 - Replace the repeated steps with the keyword.
+- Do not change `docs/`. The docs do not use keywords, and a keyword does not change the meaning of the steps.
 
 ## Rules
 

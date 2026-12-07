@@ -14,8 +14,8 @@ Change a user request into hsrc, then into code, in one run.
 
 ## Purpose
 
-- Do `design`.
-- When `design` is complete, start `implement` automatically.
+- Do `design`: hsrc and the docs pages change.
+- When `design` is complete, start `implement` automatically: the code, the docstrings and the changelog change.
 
 ## Rules
 

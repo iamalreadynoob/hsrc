@@ -14,6 +14,7 @@ Sources: `SYNTAX_PROPOSAL.MD`, with the Instructions rules from `DESIGN_GUIDELIN
 | [instructions.md](instructions.md) | The Instructions section: writing rules, keywords in steps, nested steps |
 | [pseudo-keywords.md](pseudo-keywords.md) | The standard keywords that every hsrc file can use (draft) |
 | [known-issues-file.md](known-issues-file.md) | The `KNOWN_ISSUES.md` file: differences between hsrc and src |
+| [docs-folder.md](docs-folder.md) | The `docs/` folder: the traditional documentation that goes parallel with hsrc |
 
 The skills that read and write these files are in [skills.md](../../skills.md).
 
@@ -26,6 +27,7 @@ The skills that read and write these files are in [skills.md](../../skills.md).
 5. All free text follows ASD-STE principles and maximizes keyword use. See [instructions.md](instructions.md).
 6. Every hsrc file can have LOCK lines. See [LOCK lines](#lock-lines).
 7. The `hsrc/` root has one `KNOWN_ISSUES.md`. See [known-issues-file.md](known-issues-file.md).
+8. The project has one `docs/` folder: Sphinx documentation for the users of the code. hsrc and `docs/` go parallel. A skill that changes hsrc also changes the matching `docs/` pages, in the same run. See [docs-folder.md](docs-folder.md).
 
 ## Notation
 
@@ -34,6 +36,7 @@ The skills that read and write these files are in [skills.md](../../skills.md).
 | `@NAME` | A keyword, defined in `pseudo-keywords.md` or in a `KEYWORDS.md` file | Clean `df` with @CLEAN_TABLE. |
 | `@NAME(...)` | A keyword with arguments | Return the table from @LOAD_FILE(`path`, csv). |
 | `- LOCK:` | A part of the file that agents and scripts must not change | `- LOCK: Do not change the Instructions of clean.` |
+| `% LOCK:` | The same, in a `docs/` page | `% LOCK: Do not change the Install section.` |
 | `` `text` `` | A name or a path from the code | `TextHandler.clean` |
 
 - Keyword names use uppercase letters, digits and underscores only (`@[A-Z][A-Z0-9_]*`).
@@ -57,6 +60,7 @@ A person uses LOCK lines to protect parts of an hsrc file from agents and script
 4. Only a person writes, changes or removes a LOCK line.
 5. Agents and scripts do not change a locked part. When the code changes and a locked part becomes stale, they report the problem and do not edit the part.
 6. A script cannot read free text. Thus a script does not edit a file that has LOCK lines. The script reports the changes, and an agent applies them outside the locked parts.
+7. Pages in `docs/` use `% LOCK:` in place of `- LOCK:`. See [docs-folder.md](docs-folder.md#lock-lines-in-docs).
 
 ## Open questions
 
