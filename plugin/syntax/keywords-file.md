@@ -46,7 +46,7 @@ The root `hsrc/KEYWORDS.md` starts with two tables: the pseudo keywords and the 
 
 - LOCK: Free text. Tell which part must not change, and why.
 
-<!-- hsrc:pseudo-keywords start · plugin 0.3.0 -->
+<!-- hsrc:pseudo-keywords start · plugin 1.0.0 -->
 
 **Pseudo keywords.** Every hsrc file can use these keywords. ...
 

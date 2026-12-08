@@ -1,6 +1,16 @@
-# hsrc plugin
+<p align="center">
+  <img src="assets/human-source-banner.svg" alt="Human Source logo: a white pixel-art figure with a red halo holding a lit match, next to the word hsrc" width="480">
+</p>
 
-Claude Code plugin for hsrc, a human-readable source layer for Python codebases. The design is in [../skills.md](../skills.md) and [syntax/README.md](syntax/README.md).
+<h1 align="center">Human Source</h1>
+
+<p align="center">
+  A human-readable source layer for Python codebases, as a Claude Code plugin.
+</p>
+
+**Human Source** (short name **hsrc**) keeps a controlled-language mirror of `src/` in `hsrc/`, and a Sphinx `docs/` folder parallel with it. Skills design, implement, sync, lint and verify both. The design is in [../skills.md](../skills.md) and [syntax/README.md](syntax/README.md).
+
+The plugin, the skill prefix (`/hsrc:<name>`) and the project folder (`hsrc/`) all use the short name.
 
 ## Contents
 
@@ -8,6 +18,9 @@ Claude Code plugin for hsrc, a human-readable source layer for Python codebases.
 plugin/
 ├── .claude-plugin/plugin.json   # plugin manifest
 ├── CHANGELOG.md                 # version history
+├── assets/
+│   ├── human-source.svg         # project logo (square icon)
+│   └── human-source-banner.svg  # logo with the hsrc wordmark, used above
 ├── hooks/hooks.json             # hook configuration
 ├── scripts/
 │   ├── docs_scaffold.py         # writes the docs/ starter files and the API reference pages
@@ -79,3 +92,9 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 | Keyword tables | Working. `keywords_table.py` writes and checks the pseudo keyword tables. |
 | Docs scaffold | Working. `docs_scaffold.py` writes the `docs/` starter files and the API reference pages. |
 | Hooks | Working. The after-edit lint hook gives findings only when the per-file checks exist. |
+
+## License
+
+Copyright 2026 Sadık.
+
+Human Source is licensed under the [Apache License, Version 2.0](../LICENSE).

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 · 2026-12-08
+
+- The project has a full name: Human Source. The short name hsrc stays for the plugin, the skill prefix (`/hsrc:<name>`) and the `hsrc/` folder.
+- New logo in `assets/`: a square pixel-art icon, and a banner with the hsrc wordmark. The README shows the banner.
+- The project is licensed under the Apache License 2.0. The license text is in `LICENSE` at the repository root, and the manifest gives `"license": "Apache-2.0"`.
+- The pseudo keyword tables give `plugin 1.0.0` in their start marker. Upgrade: run `/hsrc:sync` in a project from 0.3.0, so that the tables match again.
+
 ## 0.3.0 · 2026-12-07
 
 - The skills keep a `docs/` folder parallel with hsrc: the traditional documentation for the users of the code. No new skill: each skill that changes hsrc also changes the matching docs pages, in the same run.
