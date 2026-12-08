@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/human-source-banner.svg" alt="Human Source logo: a white pixel-art figure with a red halo holding a lit match, next to the word hsrc" width="480">
+  <img src="plugin/assets/human-source-banner.svg" alt="Human Source logo: a white pixel-art figure with a red halo holding a lit match, next to the word hsrc" width="480">
 </p>
 
 <h1 align="center">Human Source</h1>
@@ -8,7 +8,7 @@
   A human-readable source layer for Python codebases, as a Claude Code plugin.
 </p>
 
-**Human Source** (short name **hsrc**) keeps a controlled-language mirror of `src/` in `hsrc/`, and a Sphinx `docs/` folder parallel with it. Skills design, implement, sync, lint and verify both. The design is in [../skills.md](../skills.md) and [syntax/README.md](syntax/README.md).
+**Human Source** (short name **hsrc**) keeps a controlled-language mirror of `src/` in `hsrc/`, and a Sphinx `docs/` folder parallel with it. Skills design, implement, sync, lint and verify both. The design is in [skills.md](skills.md) and [plugin/syntax/README.md](plugin/syntax/README.md).
 
 The plugin, the skill prefix (`/hsrc:<name>`) and the project folder (`hsrc/`) all use the short name.
 
@@ -62,7 +62,7 @@ Or add this repository as a marketplace, then install:
 
 ## docs/
 
-The skills keep a `docs/` folder parallel with hsrc: Sphinx with MyST Markdown, in the Diátaxis sections, with the API reference from the docstrings. The rules are in [syntax/docs-folder.md](syntax/docs-folder.md).
+The skills keep a `docs/` folder parallel with hsrc: Sphinx with MyST Markdown, in the Diátaxis sections, with the API reference from the docstrings. The rules are in [plugin/syntax/docs-folder.md](plugin/syntax/docs-folder.md).
 
 Write the starter files and the API reference pages by hand:
 
@@ -97,4 +97,4 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 
 Copyright 2026 Sadık.
 
-Human Source is licensed under the [Apache License, Version 2.0](../LICENSE).
+Human Source is licensed under the [Apache License, Version 2.0](LICENSE).

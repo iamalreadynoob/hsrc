@@ -156,7 +156,7 @@ Hooks run scripts automatically. They do not need a skill call.
 
 ## Packaging
 
-All parts are in one Claude Code plugin, in [plugin/](plugin/README.md):
+All parts are in one Claude Code plugin, in [plugin/](plugin/):
 
 - The skills in this file: `plugin/skills/`
 - The hooks: `plugin/hooks/hooks.json`
