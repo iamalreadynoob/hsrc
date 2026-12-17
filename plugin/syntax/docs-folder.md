@@ -74,7 +74,7 @@ Each hsrc part has a place in `docs/`. When a skill changes the hsrc part, the s
 | `Returns` cell in a Methods table | `Returns:` section of the function docstring | Tell what the value is, not only its type. |
 | Instructions | Tutorials and how-to pages | Tell what the user sees and gets. Do not copy the steps. |
 | `Value` cells with @ENV, @CONFIG and @CLI | `docs/reference/configuration.md` | One row for each value that a user can set, with its default. |
-| `KEYWORDS.md`, `KNOWN_ISSUES.md`, LOCK lines | Nothing | These parts are for the people and agents that change the code. |
+| `KEYWORDS.md`, `KNOWN_ISSUES.md`, `NEVER_AGAIN.md`, LOCK lines | Nothing | These parts are for the people and agents that change the code. |
 
 The API reference pages show the docstrings. Thus the docstrings are the bridge between hsrc and `docs/reference/api/`:
 

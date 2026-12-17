@@ -2,6 +2,7 @@
 name: implement
 description: Change hsrc sections into Python code in src/. Use when hsrc has sections with no matching code, or sections that changed after the code.
 disable-model-invocation: true
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" *)
 ---
 
 # implement
@@ -10,6 +11,8 @@ Change hsrc into Python code.
 
 ## Read first
 
+- To read a file of the plugin, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" syntax/README.md`. The path starts at the plugin folder. Read one file in each command.
+- If `hsrc/FLEX.md` exists: `../../syntax/flex-state.md`. Its rules are more important than the rules in this skill.
 - `../../syntax/README.md`, then the syntax files that it lists. These paths are relative to the folder of this skill.
 
 ## Purpose

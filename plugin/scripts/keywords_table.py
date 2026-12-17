@@ -149,6 +149,9 @@ def main(argv: list[str]) -> int:
     if not (root / "hsrc").is_dir():
         print(f"{root} has no hsrc/ folder", file=sys.stderr)
         return 1
+    if lint.is_flex(root):
+        print("flex state (hsrc/FLEX.md): the tables are not necessary. The script changes nothing.")
+        return 0
     path = root / "hsrc" / "KEYWORDS.md"
     rel = path.relative_to(root)
     old = path.read_text(encoding="utf-8") if path.exists() else ""

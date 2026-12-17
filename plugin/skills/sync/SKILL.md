@@ -2,6 +2,7 @@
 name: sync
 description: Make the hsrc files and the docs/ pages match the code again after src/ changes. Use when the hsrc hook reports a stale or missing mirror file, or when the user asks to sync hsrc.
 disable-model-invocation: true
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint.py" *)
 ---
 
 # sync
@@ -10,6 +11,9 @@ Make the hsrc files and the `docs/` pages match the code again after the code ch
 
 ## Read first
 
+- To read a file of the plugin, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" syntax/README.md`. The path starts at the plugin folder. Read one file in each command.
+- To run the linter, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint.py" <project root>`.
+- If `hsrc/FLEX.md` exists: `../../syntax/flex-state.md`. Its rules are more important than the rules in this skill.
 - `../../syntax/README.md`, then the syntax files that it lists. These paths are relative to the folder of this skill.
 
 ## Purpose
@@ -24,6 +28,7 @@ Make the hsrc files and the `docs/` pages match the code again after the code ch
 - Add an entry under `## Unreleased` in `docs/changelog.md` for each code change that a user can see.
 - Report locked parts that are stale, and do not change them.
 - Report hsrc changes that have no code change yet. These changes wait for `implement`.
+- When `hsrc/NEVER_AGAIN.md` is missing, make it with only the `# Never again` header. Report the `HS109` findings, and do not change the entries. `never-again` changes them.
 - Remove the issues in `hsrc/KNOWN_ISSUES.md` that the new hsrc text fixes. Fix the `docs` issues: the docs always follow hsrc.
 
 ## Rules

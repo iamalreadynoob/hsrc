@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0 · 2026-12-17
+
+- New file `hsrc/NEVER_AGAIN.md`: the past mistakes and the known dangers of the project. Each entry gives one rule, where it applies, the danger, the safe procedure, the origin and the test. The format is in `syntax/never-again-file.md`.
+- New skill `never-again`: it adds, changes and checks the entries. Claude can start it without a user call, and the user approves each entry before Claude writes it.
+- Each entry can have its own LOCK lines, directly after its `##` header. The lock hook shows them.
+- New hooks show the entries that apply: when Claude reads or edits a matching file, and at the start of a session for `all`. The user must confirm a command that matches a `$` pattern.
+- New skill `speech`: the user picks how Claude writes its chat responses for the rest of the session. `humanoid` gives the usual summary and then an explanation in hsrc style. `instruct` gives everything in hsrc style. `/hsrc:speech off` stops the mode. A hook reminds Claude of the mode on each prompt. This skill also works in a project with no `hsrc/` folder.
+- New skill `im-dumb`: it explains a question about a repository from zero, for a person who is completely lost. It is made for large open source projects, and works in any repository, also with no `hsrc/` folder. Claude can start it without a user call.
+- New skill `flex`: it starts hsrc in the flex state, for projects that cannot use the full structure, such as open source projects of other people. `hsrc/` then covers only the parts that the user names or that a task needs. The code does not have to be in `src/`.
+- In the flex state (`hsrc/FLEX.md` exists), all skills, hooks and scripts follow `syntax/flex-state.md`: a missing part is correct, `docs/` belongs to the project, and the linter gives only warnings that never stop a commit. `hsrc/` stays out of git through `.git/info/exclude`.
+- New skill `triage`: it writes a triage message for an issue from the work of the session.
+- New skill `pr`: it writes the title and the description of a pull request. It uses its own template, or fills the template of the project when the user gives one.
+- `triage` and `pr` return the message in the chat and post nothing. The messages use the structure of hsrc without the keywords and other hsrc words. The rules are in `syntax/messages.md`. Both skills work in any repository, and Claude can start them without a user call.
+- Fixed: Claude had no permission to read the syntax files of the plugin from a different project. The new script `scripts/read.py` prints them, and each skill that needs them allows it.
+- New script `scripts/never_again.py`: it reads and checks the entries, and gives the next free ID.
+- New linter checks `HS108` (the format of an entry is wrong) and `HS109` (a path or a test in an entry does not exist). `HS108` stops a commit. `HS109` does not.
+- `HS103` also reports a missing `NEVER_AGAIN.md`. Upgrade: run `/hsrc:sync` in a project from 1.0.0, so that the file exists and the pseudo keyword tables match again.
+
 ## 1.0.0 · 2026-12-08
 
 - The project has a full name: Human Source. The short name hsrc stays for the plugin, the skill prefix (`/hsrc:<name>`) and the `hsrc/` folder.

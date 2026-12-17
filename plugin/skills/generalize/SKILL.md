@@ -2,6 +2,7 @@
 name: generalize
 description: Find step patterns that repeat in hsrc Instructions and replace them with keywords at the right folder level. Use when the user asks to find keywords or reduce repetition in hsrc.
 disable-model-invocation: true
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint.py" *)
 ---
 
 # generalize
@@ -10,6 +11,9 @@ Find patterns that repeat in hsrc, and replace them with keywords.
 
 ## Read first
 
+- To read a file of the plugin, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" syntax/README.md`. The path starts at the plugin folder. Read one file in each command.
+- To run the linter, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint.py" <project root>`.
+- If `hsrc/FLEX.md` exists: `../../syntax/flex-state.md`. Its rules are more important than the rules in this skill.
 - `../../syntax/README.md`, then the syntax files that it lists. These paths are relative to the folder of this skill.
 
 ## Purpose

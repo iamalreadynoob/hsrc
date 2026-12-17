@@ -42,7 +42,7 @@ One short sentence: what is the folder for?
 1. Header levels: `#` for the folder name, `##` for `Description` and `Architecture`, `###` for one section per object.
 2. LOCK lines are optional. When present, they come directly after the `#` header. See [LOCK lines](README.md#lock-lines).
 3. The Description answers only the question "what is it for?". Start with one short sentence, then give the details as bullet points.
-4. The Architecture table has one row for each Python file and each subfolder. Use the Python file name (`cleaning.py`), not the mirror name. Do not list `SUMMARY.md`, `KEYWORDS.md` and `KNOWN_ISSUES.md`.
+4. The Architecture table has one row for each Python file and each subfolder. Use the Python file name (`cleaning.py`), not the mirror name. Do not list `SUMMARY.md`, `KEYWORDS.md`, `KNOWN_ISSUES.md` and `NEVER_AGAIN.md`.
 5. `Kind` is `file` or `folder`.
 6. Each row has one `###` section with the same name. The sections are in the same order as the rows.
 7. A `folder` section explains the subfolder at one level only. The `SUMMARY.md` of the subfolder explains its contents.

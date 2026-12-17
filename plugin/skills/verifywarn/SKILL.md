@@ -2,6 +2,7 @@
 name: verifywarn
 description: Check where the code or the docs/ pages do not do what hsrc tells, and report each difference to the user and in hsrc/KNOWN_ISSUES.md, without changing code or hsrc. Use when the user asks to verify hsrc against src.
 disable-model-invocation: true
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" *)
 ---
 
 # verifywarn
@@ -10,6 +11,8 @@ Find where the code or the docs do not do what hsrc tells, and report the differ
 
 ## Read first
 
+- To read a file of the plugin, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" syntax/README.md`. The path starts at the plugin folder. Read one file in each command.
+- If `hsrc/FLEX.md` exists: `../../syntax/flex-state.md`. Its rules are more important than the rules in this skill.
 - `../../syntax/README.md`, then the syntax files that it lists. These paths are relative to the folder of this skill.
 - `../../syntax/known-issues-file.md` for the format of `hsrc/KNOWN_ISSUES.md`.
 

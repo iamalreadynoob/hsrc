@@ -2,6 +2,7 @@
 name: lint
 description: Fix the hsrc linter findings that need judgement, such as long sentences, passive voice, unapproved words and empty Description cells. Use when the hsrc hook reports findings that need rewording, or when the user asks to lint hsrc.
 disable-model-invocation: true
+allowed-tools: Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" *), Bash(python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint.py" *)
 ---
 
 # lint
@@ -10,8 +11,10 @@ Fix the linter findings that a script cannot fix.
 
 ## Read first
 
+- To read a file of the plugin, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/read.py" syntax/README.md`. The path starts at the plugin folder. Read one file in each command.
+- To run the linter, run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint.py" <project root>`.
+- If `hsrc/FLEX.md` exists: `../../syntax/flex-state.md`. Its rules are more important than the rules in this skill.
 - `../../syntax/README.md`, then the syntax files that it lists. These paths are relative to the folder of this skill.
-- To get all findings, run `python3 ../../scripts/lint.py <project root>`.
 
 ## Purpose
 
