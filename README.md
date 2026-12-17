@@ -31,7 +31,7 @@ plugin/
 │   └── lint.py                  # linter, also usable from the command line
 ├── skills/                      # one folder per skill: /hsrc:<name>
 │   ├── init/  sync/  design/  implement/  implement_chain/
-│   └── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/
+│   └── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/  im-dumb/
 └── syntax/                      # the hsrc syntax, read by all skills
 ```
 
@@ -76,6 +76,10 @@ Or add this repository as a marketplace, then install:
 /plugin install hsrc@hsrc
 ```
 
+## Lost in a repository?
+
+`/hsrc:im-dumb <your question>` explains the answer from zero: where you are, what the words mean, what happens step by step, and which file to open first. Without a question, it explains what the project is and where to start. It works in any repository, also with no `hsrc/` folder, and it changes no files.
+
 ## docs/
 
 The skills keep a `docs/` folder parallel with hsrc: Sphinx with MyST Markdown, in the Diátaxis sections, with the API reference from the docstrings. The rules are in [plugin/syntax/docs-folder.md](plugin/syntax/docs-folder.md).
@@ -103,7 +107,7 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 
 | Part | Status |
 | --- | --- |
-| Skills | `never-again` and `speech` are complete. Claude can start `never-again` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
+| Skills | `never-again`, `speech` and `im-dumb` are complete. Claude can start `never-again` and `im-dumb` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
 | Linter | Tree checks (HS101–HS107) and the checks of `NEVER_AGAIN.md` (HS108, HS109). The other per-file checks are not written. |
 | Keyword tables | Working. `keywords_table.py` writes and checks the pseudo keyword tables. |
 | Docs scaffold | Working. `docs_scaffold.py` writes the `docs/` starter files and the API reference pages. |

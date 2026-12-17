@@ -15,6 +15,7 @@ The skills run the hsrc workflow in Claude Code. This file gives only the purpos
 | verifyedit | hsrc + src → fixed src | Find the same differences in the code, and fix the code |
 | never-again | mistake or danger → `NEVER_AGAIN.md` | Record a dangerous mistake, so that it does not occur again |
 | speech | user choice → style of the responses | Set how Claude writes its chat responses for the session |
+| im-dumb | question → explanation from zero | Explain a repository to a person who is completely lost |
 
 ## Rules for all skills
 
@@ -42,6 +43,7 @@ No skill is only for the docs. Each skill keeps `docs/` parallel with hsrc as pa
 | verifyedit | No change | Docstrings; changelog |
 | never-again | Gets entries in `NEVER_AGAIN.md` | No change |
 | speech | No change | No change |
+| im-dumb | No change | No change |
 
 ## When hsrc and src do not agree
 
@@ -166,6 +168,15 @@ Set the style of the chat responses for the full session.
 - `humanoid`: the usual summary, then an Explanation section in hsrc style.
 - `instruct`: everything in hsrc style, the summary too.
 - Change only the chat responses. Do not change files, code or commit messages.
+
+## im-dumb
+
+Explain a question about a repository to a person who is completely lost.
+
+- Made for large open source projects. It works in any repository, also with no `hsrc/` folder.
+- Read the real code, and follow one path with one real example. Do not show everything.
+- Give a short answer, a map, a comparison, the necessary words, the steps, and the first file to open.
+- Change no files. Claude can start this skill itself.
 
 ## Hooks
 
