@@ -6,9 +6,10 @@ Usage: python3 lint.py [project_root]
 Prints one finding per line as `file:line:col CODE message` and exits with 1
 when there is at least one error.
 
-Status: only the HS1xx tree checks (HS101–HS107) are implemented. The per-file checks
-(header levels, tables, keywords, writing rules, markers) are not written yet;
-`check_file` returns no findings until then. The rules are in ../syntax/.
+Status: the HS1xx tree checks (HS101–HS107) and the checks of NEVER_AGAIN.md (HS108,
+HS109) are implemented. The other per-file checks (header levels, tables, keywords,
+writing rules, markers) are not written yet; `check_file` returns no findings for the
+other files until then. The rules are in ../syntax/.
 """
 
 from __future__ import annotations
@@ -18,9 +19,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 # hsrc files that are not mirrors of a Python file.
-SPECIAL_FILES = {"SUMMARY.md", "KEYWORDS.md", "KNOWN_ISSUES.md"}
+SPECIAL_FILES = {"SUMMARY.md", "KEYWORDS.md", "KNOWN_ISSUES.md", "NEVER_AGAIN.md"}
 # Files that only the hsrc/ root has.
-ROOT_ONLY_FILES = {"KNOWN_ISSUES.md"}
+ROOT_ONLY_FILES = ("KNOWN_ISSUES.md", "NEVER_AGAIN.md")
 # Files that every hsrc folder has.
 FOLDER_FILES = ("SUMMARY.md", "KEYWORDS.md")
 
@@ -100,9 +101,10 @@ def check_tree(root: Path) -> list[Finding]:
                 findings.append(Finding(folder / name, 1, 1, "HS103",
                                         f"folder has no {name}"))
 
-    if not (hsrc / "KNOWN_ISSUES.md").exists():
-        findings.append(Finding(hsrc / "KNOWN_ISSUES.md", 1, 1, "HS103",
-                                "hsrc/ root has no KNOWN_ISSUES.md"))
+    for name in ROOT_ONLY_FILES:
+        if not (hsrc / name).exists():
+            findings.append(Finding(hsrc / name, 1, 1, "HS103",
+                                    f"hsrc/ root has no {name}"))
 
     import keywords_table  # late import: keywords_table imports this module
     if (hsrc / "KEYWORDS.md").exists() and not keywords_table.is_current(root):
@@ -131,7 +133,10 @@ def check_docs(root: Path) -> list[Finding]:
 
 
 def check_file(root: Path, md_file: Path) -> list[Finding]:
-    """Per-file checks (HS1xx structure, HS2xx–HS5xx). Not written yet."""
+    """Per-file checks. Only NEVER_AGAIN.md has checks now (HS108, HS109)."""
+    if md_file == root / "hsrc" / "NEVER_AGAIN.md":
+        import never_again  # late import, as keywords_table
+        return never_again.check(root)
     return []
 
 

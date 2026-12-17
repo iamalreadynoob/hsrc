@@ -24,12 +24,14 @@ plugin/
 ├── hooks/hooks.json             # hook configuration
 ├── scripts/
 │   ├── docs_scaffold.py         # writes the docs/ starter files and the API reference pages
-│   ├── hook.py                  # hook entry point (lock, edited, commit)
+│   ├── hook.py                  # hook entry point (lock, edited, commit, never, session, speech)
+│   ├── never_again.py           # reads and checks hsrc/NEVER_AGAIN.md
+│   ├── speech.py                # saves the speech mode of a session
 │   ├── keywords_table.py        # writes the pseudo keyword tables in hsrc/KEYWORDS.md
 │   └── lint.py                  # linter, also usable from the command line
 ├── skills/                      # one folder per skill: /hsrc:<name>
 │   ├── init/  sync/  design/  implement/  implement_chain/
-│   └── generalize/  lint/  verifywarn/  verifyedit/
+│   └── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/
 └── syntax/                      # the hsrc syntax, read by all skills
 ```
 
@@ -41,9 +43,23 @@ plugin/
 | Before an edit | `docs/reference/api/**/*.md` | Claude sees that a script writes these pages. |
 | After an edit | `hsrc/**/*.md` | The linter checks the file. Claude sees the findings. |
 | After an edit | `src/**/*.py` | Claude sees that the mirror file and the docs can be stale, or that the mirror file is missing. |
+| Session start | `hsrc/NEVER_AGAIN.md` | Claude sees the entries that apply to `all`. |
+| Before a read or an edit | Files that match an entry in `hsrc/NEVER_AGAIN.md` | Claude sees the danger and the safe procedure. |
+| Before a shell command | Commands that match an entry in `hsrc/NEVER_AGAIN.md` | You must confirm the command. The prompt shows the entry. |
+| Each prompt | None | Claude sees the speech mode, when you picked one with `/hsrc:speech`. |
 | Before `git commit` | Full tree, `docs/` included | The linter checks the tree. An error stops the commit. |
 
-All hooks do nothing in a project with no `hsrc/` folder.
+All hooks except the speech hook do nothing in a project with no `hsrc/` folder.
+
+## Speech modes
+
+`/hsrc:speech` asks which mode you want. `/hsrc:speech humanoid` or `/hsrc:speech instruct` sets the mode directly. The mode stays until the session ends, or until you change it.
+
+| Mode | Responses |
+| --- | --- |
+| `humanoid` | The usual summary, then an Explanation section in hsrc style |
+| `instruct` | Everything in hsrc style, the summary too |
+| `off` | No change to the usual style |
 
 ## Try it locally
 
@@ -87,8 +103,8 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 
 | Part | Status |
 | --- | --- |
-| Skills | Purpose only. The Steps sections are not written. All skills are user-invoked only (`disable-model-invocation: true`). |
-| Linter | Tree checks only (HS101–HS107). The per-file checks are not written. |
+| Skills | `never-again` and `speech` are complete. Claude can start `never-again` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
+| Linter | Tree checks (HS101–HS107) and the checks of `NEVER_AGAIN.md` (HS108, HS109). The other per-file checks are not written. |
 | Keyword tables | Working. `keywords_table.py` writes and checks the pseudo keyword tables. |
 | Docs scaffold | Working. `docs_scaffold.py` writes the `docs/` starter files and the API reference pages. |
 | Hooks | Working. The after-edit lint hook gives findings only when the per-file checks exist. |

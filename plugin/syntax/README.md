@@ -14,6 +14,7 @@ Sources: `SYNTAX_PROPOSAL.MD`, with the Instructions rules from `DESIGN_GUIDELIN
 | [instructions.md](instructions.md) | The Instructions section: writing rules, keywords in steps, nested steps |
 | [pseudo-keywords.md](pseudo-keywords.md) | The standard keywords that every hsrc file can use (draft) |
 | [known-issues-file.md](known-issues-file.md) | The `KNOWN_ISSUES.md` file: differences between hsrc and src |
+| [never-again-file.md](never-again-file.md) | The `NEVER_AGAIN.md` file: past mistakes and known dangers |
 | [docs-folder.md](docs-folder.md) | The `docs/` folder: the traditional documentation that goes parallel with hsrc |
 
 The skills that read and write these files are in [skills.md](../../skills.md).
@@ -28,6 +29,7 @@ The skills that read and write these files are in [skills.md](../../skills.md).
 6. Every hsrc file can have LOCK lines. See [LOCK lines](#lock-lines).
 7. The `hsrc/` root has one `KNOWN_ISSUES.md`. See [known-issues-file.md](known-issues-file.md).
 8. The project has one `docs/` folder: Sphinx documentation for the users of the code. hsrc and `docs/` go parallel. A skill that changes hsrc also changes the matching `docs/` pages, in the same run. See [docs-folder.md](docs-folder.md).
+9. The `hsrc/` root has one `NEVER_AGAIN.md`. All skills follow its entries. Read the file before you change `src/` or hsrc. See [never-again-file.md](never-again-file.md).
 
 ## Notation
 
@@ -54,7 +56,7 @@ A person uses LOCK lines to protect parts of an hsrc file from agents and script
 - LOCK: Do not change the Description cells of the `read_sales` Arguments table.
 ```
 
-1. LOCK lines are optional. When a file has LOCK lines, they come directly after the `#` header, before all other text.
+1. LOCK lines are optional. When a file has LOCK lines, they come directly after the `#` header, before all other text. In `NEVER_AGAIN.md`, they come directly after the `##` header of an entry, and protect only that entry.
 2. Each LOCK line starts with `- LOCK:`. Then free text tells which part must not change, and why.
 3. A file can have more than one LOCK line. Put them one after the other.
 4. Only a person writes, changes or removes a LOCK line.

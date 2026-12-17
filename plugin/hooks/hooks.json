@@ -1,6 +1,26 @@
 {
-  "description": "hsrc: lint hsrc edits, flag stale mirrors after src edits, show LOCK lines before hsrc edits, check the tree before git commits",
+  "description": "hsrc: lint hsrc edits, flag stale mirrors after src edits, show LOCK lines before hsrc edits, check the tree before git commits, show the NEVER_AGAIN.md rules for a file, a command or a session, remind Claude of the speech mode on each prompt",
   "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\" session"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\" speech"
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Edit|Write|MultiEdit",
@@ -19,6 +39,15 @@
             "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\" commit",
             "if": "Bash(git*commit*)",
             "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/hook.py\" never"
           }
         ]
       }

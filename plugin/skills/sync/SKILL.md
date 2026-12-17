@@ -24,6 +24,7 @@ Make the hsrc files and the `docs/` pages match the code again after the code ch
 - Add an entry under `## Unreleased` in `docs/changelog.md` for each code change that a user can see.
 - Report locked parts that are stale, and do not change them.
 - Report hsrc changes that have no code change yet. These changes wait for `implement`.
+- When `hsrc/NEVER_AGAIN.md` is missing, make it with only the `# Never again` header. Report the `HS109` findings, and do not change the entries. `never-again` changes them.
 - Remove the issues in `hsrc/KNOWN_ISSUES.md` that the new hsrc text fixes. Fix the `docs` issues: the docs always follow hsrc.
 
 ## Rules

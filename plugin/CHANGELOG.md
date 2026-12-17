@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 · 2026-12-17
+
+- New file `hsrc/NEVER_AGAIN.md`: the past mistakes and the known dangers of the project. Each entry gives one rule, where it applies, the danger, the safe procedure, the origin and the test. The format is in `syntax/never-again-file.md`.
+- New skill `never-again`: it adds, changes and checks the entries. Claude can start it without a user call, and the user approves each entry before Claude writes it.
+- Each entry can have its own LOCK lines, directly after its `##` header. The lock hook shows them.
+- New hooks show the entries that apply: when Claude reads or edits a matching file, and at the start of a session for `all`. The user must confirm a command that matches a `$` pattern.
+- New skill `speech`: the user picks how Claude writes its chat responses for the rest of the session. `humanoid` gives the usual summary and then an explanation in hsrc style. `instruct` gives everything in hsrc style. `/hsrc:speech off` stops the mode. A hook reminds Claude of the mode on each prompt. This skill also works in a project with no `hsrc/` folder.
+- New script `scripts/never_again.py`: it reads and checks the entries, and gives the next free ID.
+- New linter checks `HS108` (the format of an entry is wrong) and `HS109` (a path or a test in an entry does not exist). `HS108` stops a commit. `HS109` does not.
+- `HS103` also reports a missing `NEVER_AGAIN.md`. Upgrade: run `/hsrc:sync` in a project from 1.0.0, so that the file exists and the pseudo keyword tables match again.
+
 ## 1.0.0 · 2026-12-08
 
 - The project has a full name: Human Source. The short name hsrc stays for the plugin, the skill prefix (`/hsrc:<name>`) and the `hsrc/` folder.
