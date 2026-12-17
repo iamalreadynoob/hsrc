@@ -58,6 +58,6 @@ This project uses hsrc in the flex state: `hsrc/` covers only some parts of the 
 | `verifywarn` | Compares only the covered parts. Puts its tests in `hsrc/_checks/`, not in the tests of the project. |
 | `verifyedit` | Changes the code only for the covered parts. Follows the rules of the project. |
 | `never-again` | No difference. The paths in `Applies to` start at the project root. Without a git history, the ID of a removed entry can come back: look for the ID in the code before you use it. |
-| `speech`, `im-dumb` | No difference |
+| `speech`, `im-dumb`, `triage`, `pr` | No difference |
 
 Skills do not run `docs_scaffold.py` and `keywords_table.py` in the flex state.

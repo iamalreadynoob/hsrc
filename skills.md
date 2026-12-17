@@ -16,6 +16,8 @@ The skills run the hsrc workflow in Claude Code. This file gives only the purpos
 | verifyedit | hsrc + src → fixed src | Find the same differences in the code, and fix the code |
 | never-again | mistake or danger → `NEVER_AGAIN.md` | Record a dangerous mistake, so that it does not occur again |
 | speech | user choice → style of the responses | Set how Claude writes its chat responses for the session |
+| triage | session → message | Write a triage message for an issue |
+| pr | diff + session → message | Write the title and the description of a pull request |
 | im-dumb | question → explanation from zero | Explain a repository to a person who is completely lost |
 
 ## Rules for all skills
@@ -50,6 +52,7 @@ No skill is only for the docs. Each skill keeps `docs/` parallel with hsrc as pa
 | never-again | Gets entries in `NEVER_AGAIN.md` | No change |
 | speech | No change | No change |
 | im-dumb | No change | No change |
+| triage, pr | No change | No change |
 
 ## When hsrc and src do not agree
 
@@ -191,6 +194,24 @@ Explain a question about a repository to a person who is completely lost.
 - Read the real code, and follow one path with one real example. Do not show everything.
 - Give a short answer, a map, a comparison, the necessary words, the steps, and the first file to open.
 - Change no files. Claude can start this skill itself.
+
+## triage
+
+Write a triage message for an issue from the work of the session.
+
+- Give the status, the behavior, the steps to reproduce, the cause, the impact and the next step.
+- Write only facts from the session. Tell what nobody checked.
+- Return the message in the chat. Do not post it.
+
+## pr
+
+Write the title and the description of a pull request from the diff and the session.
+
+- Use the default template. When the user gives the template of the project, fill that template and keep its headers.
+- Tick only the checkboxes that the facts show. Leave the personal statements to the user.
+- Return the message in the chat. Do not open the pull request.
+
+Both messages follow [messages.md](plugin/syntax/messages.md): the structure of hsrc, without keywords and other hsrc words.
 
 ## Hooks
 

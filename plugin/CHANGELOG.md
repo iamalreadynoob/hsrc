@@ -10,6 +10,9 @@
 - New skill `im-dumb`: it explains a question about a repository from zero, for a person who is completely lost. It is made for large open source projects, and works in any repository, also with no `hsrc/` folder. Claude can start it without a user call.
 - New skill `flex`: it starts hsrc in the flex state, for projects that cannot use the full structure, such as open source projects of other people. `hsrc/` then covers only the parts that the user names or that a task needs. The code does not have to be in `src/`.
 - In the flex state (`hsrc/FLEX.md` exists), all skills, hooks and scripts follow `syntax/flex-state.md`: a missing part is correct, `docs/` belongs to the project, and the linter gives only warnings that never stop a commit. `hsrc/` stays out of git through `.git/info/exclude`.
+- New skill `triage`: it writes a triage message for an issue from the work of the session.
+- New skill `pr`: it writes the title and the description of a pull request. It uses its own template, or fills the template of the project when the user gives one.
+- `triage` and `pr` return the message in the chat and post nothing. The messages use the structure of hsrc without the keywords and other hsrc words. The rules are in `syntax/messages.md`. Both skills work in any repository, and Claude can start them without a user call.
 - Fixed: Claude had no permission to read the syntax files of the plugin from a different project. The new script `scripts/read.py` prints them, and each skill that needs them allows it.
 - New script `scripts/never_again.py`: it reads and checks the entries, and gives the next free ID.
 - New linter checks `HS108` (the format of an entry is wrong) and `HS109` (a path or a test in an entry does not exist). `HS108` stops a commit. `HS109` does not.

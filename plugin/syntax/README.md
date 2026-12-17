@@ -16,6 +16,7 @@ Sources: `SYNTAX_PROPOSAL.MD`, with the Instructions rules from `DESIGN_GUIDELIN
 | [known-issues-file.md](known-issues-file.md) | The `KNOWN_ISSUES.md` file: differences between hsrc and src |
 | [never-again-file.md](never-again-file.md) | The `NEVER_AGAIN.md` file: past mistakes and known dangers |
 | [flex-state.md](flex-state.md) | The flex state: hsrc for only some parts of a project. Read it when `hsrc/FLEX.md` exists. |
+| [messages.md](messages.md) | Messages for people who do not know hsrc: issues and pull requests |
 | [docs-folder.md](docs-folder.md) | The `docs/` folder: the traditional documentation that goes parallel with hsrc |
 
 The skills that read and write these files are in [skills.md](../../skills.md).

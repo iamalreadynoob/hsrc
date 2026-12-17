@@ -33,7 +33,8 @@ plugin/
 │   └── lint.py                  # linter, also usable from the command line
 ├── skills/                      # one folder per skill: /hsrc:<name>
 │   ├── init/  sync/  design/  implement/  implement_chain/
-│   └── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/  im-dumb/  flex/
+│   ├── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/  im-dumb/  flex/
+│   └── triage/  pr/
 └── syntax/                      # the hsrc syntax, read by all skills
 ```
 
@@ -68,6 +69,16 @@ For a project that cannot use the full structure, such as an open source project
 - The linter never stops a commit, and `docs/` stays as the project has it.
 
 All other skills follow the same rules in such a project. The rules are in [plugin/syntax/flex-state.md](plugin/syntax/flex-state.md).
+
+## Messages for issues and pull requests
+
+```
+/hsrc:triage 1234              # triage message from the work of this session
+/hsrc:pr                       # PR title and description, with the hsrc template
+/hsrc:pr .github/pull_request_template.md   # the same, in the template of the project
+```
+
+The message comes back in the chat, ready to copy. The skills post nothing. The readers do not need to know hsrc: the messages have no keywords and no `hsrc/` paths. You can also paste a template or give a link. The rules are in [plugin/syntax/messages.md](plugin/syntax/messages.md).
 
 ## Speech modes
 
@@ -125,7 +136,7 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 
 | Part | Status |
 | --- | --- |
-| Skills | `never-again`, `speech`, `im-dumb` and `flex` are complete. Claude can start `never-again` and `im-dumb` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
+| Skills | `never-again`, `speech`, `im-dumb`, `flex`, `triage` and `pr` are complete. Claude can start `never-again`, `im-dumb`, `triage` and `pr` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
 | Linter | Tree checks (HS101–HS107) and the checks of `NEVER_AGAIN.md` (HS108, HS109). The other per-file checks are not written. |
 | Keyword tables | Working. `keywords_table.py` writes and checks the pseudo keyword tables. |
 | Docs scaffold | Working. `docs_scaffold.py` writes the `docs/` starter files and the API reference pages. |
