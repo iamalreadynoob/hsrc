@@ -27,11 +27,13 @@ plugin/
 │   ├── hook.py                  # hook entry point (lock, edited, commit, never, session, speech)
 │   ├── never_again.py           # reads and checks hsrc/NEVER_AGAIN.md
 │   ├── speech.py                # saves the speech mode of a session
+│   ├── flex.py                  # starts the flex state
+│   ├── read.py                  # prints the syntax files for the skills
 │   ├── keywords_table.py        # writes the pseudo keyword tables in hsrc/KEYWORDS.md
 │   └── lint.py                  # linter, also usable from the command line
 ├── skills/                      # one folder per skill: /hsrc:<name>
 │   ├── init/  sync/  design/  implement/  implement_chain/
-│   └── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/  im-dumb/
+│   └── generalize/  lint/  verifywarn/  verifyedit/  never-again/  speech/  im-dumb/  flex/
 └── syntax/                      # the hsrc syntax, read by all skills
 ```
 
@@ -50,6 +52,22 @@ plugin/
 | Before `git commit` | Full tree, `docs/` included | The linter checks the tree. An error stops the commit. |
 
 All hooks except the speech hook do nothing in a project with no `hsrc/` folder.
+
+## Flex: only the parts you need
+
+For a project that cannot use the full structure, such as an open source project of other people:
+
+```
+/hsrc:flex                     # start, with an empty hsrc/
+/hsrc:flex QuerySet.filter     # cover only this part
+```
+
+- `hsrc/` covers only the parts that you name or that a task needs. A missing part is not an error, and no skill asks you for more.
+- The code can be in any folder. The mirror path is the path from the project root.
+- `hsrc/` stays out of git, through the local file `.git/info/exclude`. Thus `git clean -x` deletes it, and git keeps no history of it. Add `--keep-in-git` to change this.
+- The linter never stops a commit, and `docs/` stays as the project has it.
+
+All other skills follow the same rules in such a project. The rules are in [plugin/syntax/flex-state.md](plugin/syntax/flex-state.md).
 
 ## Speech modes
 
@@ -107,7 +125,7 @@ python3 /path/to/hsrc/plugin/scripts/lint.py /path/to/project
 
 | Part | Status |
 | --- | --- |
-| Skills | `never-again`, `speech` and `im-dumb` are complete. Claude can start `never-again` and `im-dumb` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
+| Skills | `never-again`, `speech`, `im-dumb` and `flex` are complete. Claude can start `never-again` and `im-dumb` itself. The other skills have their purpose only: the Steps sections are not written, and they are user-invoked only (`disable-model-invocation: true`). |
 | Linter | Tree checks (HS101–HS107) and the checks of `NEVER_AGAIN.md` (HS108, HS109). The other per-file checks are not written. |
 | Keyword tables | Working. `keywords_table.py` writes and checks the pseudo keyword tables. |
 | Docs scaffold | Working. `docs_scaffold.py` writes the `docs/` starter files and the API reference pages. |

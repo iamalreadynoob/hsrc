@@ -5,6 +5,7 @@ The skills run the hsrc workflow in Claude Code. This file gives only the purpos
 | Skill | Input → output | Purpose |
 | --- | --- | --- |
 | init | repository → hsrc + docs | Set up the hsrc structure and `docs/` for the first time |
+| flex | user choice → part of hsrc | Use hsrc for only some parts of a project, with no full mirror |
 | sync | src changes → updated hsrc + docs | Make the hsrc files and the docs match the code again |
 | design | user conversation → hsrc + docs | Change a request into hsrc and the matching docs pages |
 | implement | hsrc → src | Change hsrc into Python code, docstrings and changelog entries |
@@ -25,6 +26,10 @@ The skills run the hsrc workflow in Claude Code. This file gives only the purpos
 4. Keep `docs/` parallel with hsrc. A skill that changes hsrc also changes the matching `docs/` pages, in the same run. See [docs-folder.md](plugin/syntax/docs-folder.md).
 5. Follow the entries in `hsrc/NEVER_AGAIN.md`. See [never-again-file.md](plugin/syntax/never-again-file.md).
 
+## Flex state
+
+When `hsrc/FLEX.md` exists, `hsrc/` covers only some parts of the project. Then all skills follow [flex-state.md](plugin/syntax/flex-state.md), which is more important than this file. The skills work only on the covered parts. They do not ask for more coverage, and they do not change `docs/`.
+
 ## hsrc and docs
 
 `docs/` is the traditional documentation of the project: Sphinx with MyST Markdown, in the Diátaxis sections, with the API reference from the docstrings. hsrc is for the people and agents that change the code. `docs/` is for the people that use the code.
@@ -34,6 +39,7 @@ No skill is only for the docs. Each skill keeps `docs/` parallel with hsrc as pa
 | Skill | hsrc | docs |
 | --- | --- | --- |
 | init | Makes hsrc | Makes `docs/`, the introduction and the architecture page |
+| flex | Makes the parts that the user names | No change |
 | sync | Follows the code | Follows hsrc; API pages; changelog |
 | design | Gets the new sections | Pages that tell the new behavior |
 | implement | No change | Docstrings; API pages; changelog |
@@ -67,6 +73,14 @@ Set up hsrc in a repository for the first time.
 - Make `docs/` with `docs_scaffold.py`. Write the first drafts of the introduction and the architecture page from the `SUMMARY.md` files.
 - Report the public names with no docstring. Add the docstrings only when the user agrees.
 - Work on a new repository with no code, and on a repository with existing code.
+
+## flex
+
+Use hsrc in a project that cannot have the full structure. It is the opposite of `init`.
+
+- Make only `hsrc/FLEX.md`. Hide `hsrc/` from git with `.git/info/exclude`.
+- Cover only the files, classes and functions that the user names.
+- Do not push the user to cover more.
 
 ## sync
 

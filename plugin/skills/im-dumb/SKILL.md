@@ -29,7 +29,7 @@ Read the real code before you explain. Do not explain a known project from memor
 5. Skip generated code, vendored code and compatibility code, unless the question is about them.
 6. When the question is "why", look at the comments, the docs and the git history. If they do not tell the reason, say that the reason is not written down.
 
-Only read. Do not install, build or run the project, and do not change files. If the project has an `hsrc/` folder, read its `SUMMARY.md` files first: they are a ready map.
+Only read. Do not install, build or run the project, and do not change files. If the project has an `hsrc/` folder, read it first: the `SUMMARY.md` files are a ready map. If `hsrc/FLEX.md` exists, hsrc covers only some parts, so a missing part tells you nothing.
 
 If the question can mean two very different things, choose the more probable meaning, answer it, and tell the user which meaning you chose.
 

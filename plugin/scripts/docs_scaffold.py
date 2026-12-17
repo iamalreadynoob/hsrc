@@ -28,6 +28,9 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lint  # noqa: E402
+
 try:
     import tomllib
 except ModuleNotFoundError:  # Python < 3.11
@@ -314,6 +317,9 @@ def main(argv: list[str]) -> int:
     if not (root / "hsrc").is_dir():
         print(f"{root} has no hsrc/ folder", file=sys.stderr)
         return 1
+    if lint.is_flex(root):
+        print("flex state (hsrc/FLEX.md): docs/ belongs to the project. The script changes nothing.")
+        return 0
 
     if check:
         problems = [f"{rel}: missing" for rel, _ in missing_required(root)]

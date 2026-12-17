@@ -8,6 +8,9 @@
 - New hooks show the entries that apply: when Claude reads or edits a matching file, and at the start of a session for `all`. The user must confirm a command that matches a `$` pattern.
 - New skill `speech`: the user picks how Claude writes its chat responses for the rest of the session. `humanoid` gives the usual summary and then an explanation in hsrc style. `instruct` gives everything in hsrc style. `/hsrc:speech off` stops the mode. A hook reminds Claude of the mode on each prompt. This skill also works in a project with no `hsrc/` folder.
 - New skill `im-dumb`: it explains a question about a repository from zero, for a person who is completely lost. It is made for large open source projects, and works in any repository, also with no `hsrc/` folder. Claude can start it without a user call.
+- New skill `flex`: it starts hsrc in the flex state, for projects that cannot use the full structure, such as open source projects of other people. `hsrc/` then covers only the parts that the user names or that a task needs. The code does not have to be in `src/`.
+- In the flex state (`hsrc/FLEX.md` exists), all skills, hooks and scripts follow `syntax/flex-state.md`: a missing part is correct, `docs/` belongs to the project, and the linter gives only warnings that never stop a commit. `hsrc/` stays out of git through `.git/info/exclude`.
+- Fixed: Claude had no permission to read the syntax files of the plugin from a different project. The new script `scripts/read.py` prints them, and each skill that needs them allows it.
 - New script `scripts/never_again.py`: it reads and checks the entries, and gives the next free ID.
 - New linter checks `HS108` (the format of an entry is wrong) and `HS109` (a path or a test in an entry does not exist). `HS108` stops a commit. `HS109` does not.
 - `HS103` also reports a missing `NEVER_AGAIN.md`. Upgrade: run `/hsrc:sync` in a project from 1.0.0, so that the file exists and the pseudo keyword tables match again.

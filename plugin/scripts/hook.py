@@ -50,6 +50,8 @@ def edited_path(data: dict, root: Path) -> Path | None:
 def on_lock(root: Path, rel: Path | None) -> int:
     if rel is None or rel.suffix != ".md" or rel.parts[0] not in ("hsrc", "docs"):
         return 0
+    if rel.parts[0] == "docs" and lint.is_flex(root):
+        return 0  # in the flex state, docs/ is not part of hsrc
     if rel.parts[:3] == ("docs", "reference", "api"):
         emit("PreToolUse",
              f"{rel} is in the API reference tree. A script writes these pages "
@@ -83,6 +85,13 @@ def on_edited(root: Path, rel: Path | None) -> int:
             emit("PostToolUse",
                  f"hsrc linter findings:\n{listed}\n"
                  "Fix them. Use /hsrc:lint for findings that need rewording.")
+    elif rel.suffix == ".py" and lint.is_flex(root):
+        mirror = lint.mirror_of(root, root / rel)
+        if mirror.exists():  # a missing mirror is correct, so say nothing
+            emit("PostToolUse",
+                 f"{mirror.relative_to(root)} covers parts of {rel} and can be stale "
+                 "now. If this edit changed a covered part, tell the user one time "
+                 "that /hsrc:sync updates it.")
     elif rel.parts[0] == "src" and rel.suffix == ".py":
         mirror = lint.mirror_of(root, root / rel)
         mirror_rel = mirror.relative_to(root)

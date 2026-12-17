@@ -10,20 +10,26 @@ Status: the HS1xx tree checks (HS101–HS107) and the checks of NEVER_AGAIN.md (
 HS109) are implemented. The other per-file checks (header levels, tables, keywords,
 writing rules, markers) are not written yet; `check_file` returns no findings for the
 other files until then. The rules are in ../syntax/.
+
+In the flex state (hsrc/FLEX.md exists), hsrc/ covers only some parts. Then missing
+files are correct, docs/ is not checked, and all findings are warnings.
 """
 
 from __future__ import annotations
 
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 # hsrc files that are not mirrors of a Python file.
-SPECIAL_FILES = {"SUMMARY.md", "KEYWORDS.md", "KNOWN_ISSUES.md", "NEVER_AGAIN.md"}
+SPECIAL_FILES = {"SUMMARY.md", "KEYWORDS.md", "KNOWN_ISSUES.md", "NEVER_AGAIN.md",
+                 "FLEX.md"}
 # Files that only the hsrc/ root has.
 ROOT_ONLY_FILES = ("KNOWN_ISSUES.md", "NEVER_AGAIN.md")
 # Files that every hsrc folder has.
 FOLDER_FILES = ("SUMMARY.md", "KEYWORDS.md")
+# This file puts the project in the flex state. See ../syntax/flex-state.md.
+FLEX = Path("hsrc") / "FLEX.md"
 
 
 @dataclass(frozen=True)
@@ -40,16 +46,26 @@ class Finding:
         return f"{rel}:{self.line}:{self.col} {self.code} {self.message}"
 
 
+def is_flex(root: Path) -> bool:
+    """Tell if hsrc/ covers only some parts of the project."""
+    return (root / FLEX).is_file()
+
+
+def code_root(root: Path) -> Path:
+    """Return the folder that hsrc/ mirrors: src/, or the project root in flex."""
+    return root if is_flex(root) else root / "src"
+
+
 def mirror_of(root: Path, py_file: Path) -> Path:
-    """Return the hsrc mirror path of a Python file in src/."""
-    rel = py_file.relative_to(root / "src")
+    """Return the hsrc mirror path of a Python file."""
+    rel = py_file.relative_to(code_root(root))
     return (root / "hsrc" / rel).with_suffix(".md")
 
 
 def source_of(root: Path, md_file: Path) -> Path:
-    """Return the src path that an hsrc mirror file belongs to."""
+    """Return the path of the Python file that an hsrc mirror file belongs to."""
     rel = md_file.relative_to(root / "hsrc")
-    return (root / "src" / rel).with_suffix(".py")
+    return (code_root(root) / rel).with_suffix(".py")
 
 
 HSRC_LOCK = "- LOCK:"
@@ -75,6 +91,8 @@ def lock_lines(md_file: Path, prefix: str = HSRC_LOCK) -> list[str]:
 
 def check_tree(root: Path) -> list[Finding]:
     """HS1xx: the hsrc tree mirrors the src tree."""
+    if is_flex(root):
+        return check_flex_tree(root)
     src, hsrc = root / "src", root / "hsrc"
     findings: list[Finding] = []
 
@@ -116,6 +134,24 @@ def check_tree(root: Path) -> list[Finding]:
     return findings
 
 
+def check_flex_tree(root: Path) -> list[Finding]:
+    """HS102, HS104 as warnings. In the flex state, a missing file is correct."""
+    hsrc = root / "hsrc"
+    findings: list[Finding] = []
+    for md_file in sorted(hsrc.rglob("*.md")):
+        if md_file.name in ROOT_ONLY_FILES:
+            if md_file.parent != hsrc:
+                findings.append(Finding(md_file, 1, 1, "HS104",
+                                        f"{md_file.name} belongs in the hsrc/ root only",
+                                        error=False))
+        elif md_file.name not in SPECIAL_FILES and not source_of(root, md_file).exists():
+            source = source_of(root, md_file).relative_to(root)
+            findings.append(Finding(md_file, 1, 1, "HS102",
+                                    f"{source} does not exist (moved, removed or "
+                                    "not written yet)", error=False))
+    return findings
+
+
 def check_docs(root: Path) -> list[Finding]:
     """HS106–HS107: docs/ has its required files and an up-to-date API tree."""
     import docs_scaffold  # late import, as keywords_table
@@ -136,7 +172,10 @@ def check_file(root: Path, md_file: Path) -> list[Finding]:
     """Per-file checks. Only NEVER_AGAIN.md has checks now (HS108, HS109)."""
     if md_file == root / "hsrc" / "NEVER_AGAIN.md":
         import never_again  # late import, as keywords_table
-        return never_again.check(root)
+        findings = never_again.check(root)
+        if is_flex(root):
+            findings = [replace(f, error=False) for f in findings]
+        return findings
     return []
 
 

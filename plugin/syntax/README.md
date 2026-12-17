@@ -15,11 +15,14 @@ Sources: `SYNTAX_PROPOSAL.MD`, with the Instructions rules from `DESIGN_GUIDELIN
 | [pseudo-keywords.md](pseudo-keywords.md) | The standard keywords that every hsrc file can use (draft) |
 | [known-issues-file.md](known-issues-file.md) | The `KNOWN_ISSUES.md` file: differences between hsrc and src |
 | [never-again-file.md](never-again-file.md) | The `NEVER_AGAIN.md` file: past mistakes and known dangers |
+| [flex-state.md](flex-state.md) | The flex state: hsrc for only some parts of a project. Read it when `hsrc/FLEX.md` exists. |
 | [docs-folder.md](docs-folder.md) | The `docs/` folder: the traditional documentation that goes parallel with hsrc |
 
 The skills that read and write these files are in [skills.md](../../skills.md).
 
 ## Core rules
+
+If `hsrc/FLEX.md` exists, the project uses the flex state, and [flex-state.md](flex-state.md) replaces rules 1, 2, 3, 7, 8 and the first sentence of rule 9.
 
 1. All Python code lives in `src/`.
 2. Every `.py` file has one mirror `.md` file in `hsrc/`, with the same relative path and the same name.
